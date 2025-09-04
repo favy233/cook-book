@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMFest Navbar</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    .navbar {
+      background-color: #000000; /* black navbar */
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand {
+      font-weight: bold;
+      font-size: 1.5rem;
+      color: #ffffff;    }
+
+    .navbar-nav .nav-link {
+      color: white;
+      margin: 0 0.75rem;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: red;
+    }
+
+    .navbar-nav .nav-link.active {
+      color: red !important; /* Home stays red */
+    }
+
+    .nav-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .icon-link {
+      font-size: 1.2rem;
+      color: white;
+      text-decoration: none;
+      margin-right: 1.5rem;
+      transition: color 0.3s ease;
+    }
+
+    .icon-link:hover {
+      color: red;
+    }
+
+    .nav-link.login {
+      color: white;
+    }
+
+    .nav-link.login:hover {
+      color: red;
+    }
+
+    /* Slide-in animation */
+    .slide-in {
+      opacity: 0;
+      transform: translateX(100%);
+      animation: slideIn 0.6s ease-out forwards;
+    }
+
+    @keyframes slideIn {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg position-relative">
+  <div class="container position-relative">
+    <a class="navbar-brand" href="#">SMFest</a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#smfestNavbar" aria-controls="smfestNavbar" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-center nav-center" id="smfestNavbar">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Academy</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Plus</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Sponsor</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Volunteer</a></li>
+      </ul>
+    </div>
+
+    <div class="d-none d-lg-flex align-items-center ms-auto">
+      <a href="#" class="icon-link slide-in"><i class="bi bi-cart3"></i></a>
+      <a class="nav-link login slide-in" style="animation-delay: 0.2s;" href="#">Login</a>
+    </div>
+  </div>
+</nav>
+<!-- shhdhdhhdh? -->
+ <!-- Hero Section -->
+<section id="hero" class="position-relative">
+    <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+      <!-- Indicators/Dots -->
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+      </div>
+  
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <div class="hero-content d-flex align-items-center justify-content-center text-center text-white">
+            <div class="container">
+              <h1 class="display-4 fw-bold animate-slide-up">Welcome to SMFest</h1>
+              <p class="lead animate-fade-in">Tech. Community. Growth.</p>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <div class="hero-content d-flex align-items-center justify-content-center text-center text-white">
+            <div class="container">
+              <h1 class="display-4 fw-bold animate-slide-up">Connect. Learn. Inspire.</h1>
+              <p class="lead animate-fade-in">Join Africa’s biggest tech festival.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <!-- Arrows -->
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  
+    <!-- Button + Pause under hero -->
+    <div class="below-hero-controls text-center">
+      <button class="btn btn-danger btn-lg rounded-0">Get Tickets</button>
+      <div class="pause-icon mt-2">
+        <i class="bi bi-pause-circle-fill fs-2 text-white animate-pulse"></i>
+      </div>
+    </div>
+  </section>
+  
+  <style>
+    #hero {
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+  
+    .carousel-item {
+      height: 100vh;
+      background: url('https://smfest.org/_next/image?url=%2Fimages%2Fbg-hero.png') no-repeat center center;
+      background-size: cover;
+    }
+  
+    .hero-content {
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.6); /* dark overlay */
+    }
+  
+    .carousel-indicators [data-bs-target] {
+      background-color: white;
+    }
+  
+    /* Animations */
+    .animate-slide-up {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: slideUp 1s ease-out forwards;
+    }
+  
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 1.5s ease-out forwards;
+      animation-delay: 0.5s;
+    }
+  
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  
+    /* Below-hero button and pause */
+    .below-hero-controls {
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+    }
+  
+    .animate-pulse {
+      animation: pulse 1.5s infinite ease-in-out;
+    }
+  
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+      50% {
+        transform: scale(1.1);
+        opacity: 0.6;
+      }
+    }
+    .below-hero-controls {
+  position: absolute;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.animate-pulse {
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.6;
+  }
+}
+
+  </style>
+<!-- Button + Pulse beside each other -->
+<div class="below-hero-controls d-flex align-items-center justify-content-center gap-3">
+    <button class="btn btn-danger btn-lg rounded-0">Get Tickets</button>
+    <div class="pause-icon animate-pulse">
+      <i class="bi bi-pause-circle-fill fs-2 text-white"></i>
+    </div>
+  </div>
+   <!-- thied section  -->
+    <!-- New Section -->
+<section id="about" class="py-5">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Text Column -->
+        <div class="col-md-6">
+          <h2 class="fw-bold animate-slide-up">Join SMFest and Be Part of Something Big</h2>
+          <p class="lead animate-fade-in">
+            The largest tech festival in Africa where you can network, learn, and grow. Don’t miss out on the opportunity to connect with the best in the industry.
+          </p>
+        </div>
+        
+        <!-- Image Column -->
+        <div class="col-md-6 position-relative">
+          <div class="image-container border p-3">
+            <img src="smf5.jpeg" class="img-fluid slide-right" alt="Event Image">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <style>
+    /* Container styling */
+    #about {
+      background-color: #f8f9fa;
+    }
+  
+    .image-container {
+      border: 3px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      /* position: relative; */
+      z-index: 1;
+    }
+  
+    .image-container img {
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      right: 30px;  /* Adjusts the image overlay to the right */
+      z-index: 2;
+    }
+  
+    /* Animations */
+    .slide-right {
+      opacity: 0;
+      transform: translateX(50px);
+      animation: slideRight 1s ease-out forwards;
+    }
+  
+    .animate-slide-up {
+      opacity: 0;
+      transform: translateY(40px);
+      animation: slideUp 1s ease-out forwards;
+    }
+  
+    .animate-fade-in {
+      opacity: 0;
+      animation: fadeIn 1.5s ease-out forwards;
+      animation-delay: 0.5s;
+    }
+  
+    @keyframes slideRight {
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  
+    @keyframes slideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+  </style>
+  
+
+<!-- Bootstrap Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

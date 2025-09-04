@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookbook</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Open+Sans&display=swap"
+   rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background-color: #fff7f0;
+      color: #333;
+      line-height: 1.6;
+    }
+    header, section,footer {
+      padding: 1.5rem;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      z-index: 1000;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .navbar h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #333;
+    }
+    .navbar nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .navbar nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      .navbar nav {
+        display: none;
+        flex-direction: column;
+        background: rgba(255, 255, 255, 0.95);
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        padding: 1rem;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      }
+      .navbar nav.show {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+      }
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      padding-top: 5rem;
+    }
+    .card-1{
+        background-image: url(/image/bg1.jpg);
+        display: grid;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+    .card-3{
+        background-image: url(/image/bg2.jpg);
+        display: grid;
+        justify-content: center;
+        align-items: center;
+        color: black;
+    }
+    .card-2{
+    background-image: url(/image/man.jpg);
+        width: 100%;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    display: grid;
+        justify-content: center;
+        align-items: center;
+        color: white
+    }
+    .card {
+      background-color: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 1rem;
+      text-align: center;
+    }
+    .card img {
+      width: 100%;
+      border-radius: 0.5rem;
+    }
+    .button {
+      display:flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0.5rem 1rem;
+      background-color: white;
+      color: #000;
+      text-decoration: none;
+      border-radius: 5rem;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .foot {
+      background-color: #fff;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+    }
+    
+    .avatars {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .avatars img {
+      width: 50px;
+      height: 32px;
+      border-radius: 100%;
+    }
+    .menu-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .menu-item {
+      background: #fff3e0;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .menu-item h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+    .menu-item p {
+      font-size: 0.9rem;
+      color: #666;
+    }
+    .social-icons {
+      margin-top: 1rem;
+    }
+    .social-icons a {
+      margin: 0 0.5rem;
+      text-decoration: none;
+      font-size: 1.2rem;
+      color: #ffb703;
+    }
+    .empty-border{
+        border-right: 2px solid black;
+    }
+    .logo{
+        display: flex;
+       gap: 3rem;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .com-1{
+        display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#Arnoic{
+    width: 200px;
+    float: inline-end;
+}
+.emty-border{
+    border-top: 2px solid black;
+    width: 60px;
+}
+#burger{
+    width: 200px;
+}
+#sf{
+    display: flex;
+    width: 200px;
+}
+#Eating{
+  width: 600px;
+  background-color: burlywood;
+  border-radius: 50%;
+  /* height: 400px; */
+}
+ footer {
+      background-color: rgb(6, 38, 48);
+      background-image: url(/image/bg1.jpg);
+    height: 50vh;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+      color: white;
+      padding: 3rem 1rem;
+      text-align: center;
+      border-radius: 20px;
+    }
+    .avatars img {
+      width: 50px;
+      height: 32px;
+      border-radius: 100%;
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Fixed Transparent Navbar -->
+  <div class="navbar">
+   <div class="logo">
+    <h1>Cookbook</h1>
+    <span class="material-symbols-outlined">
+        search
+        </span>
+   </div>
+    <button class="menu-toggle" onclick="document.querySelector('.navbar nav').classList.toggle('show')">☰</button>
+    <nav>
+      <a href="#">Dinner</a>
+      <div class="empty-border"></div>
+      <a href="#">Restaurents</a>
+      <div class="empty-border"></div>
+      <a href="#">Food News</a>
+    </nav>
+  </div>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="card-1">
+        <img src="/burger-removebg-preview.png" alt="">
+      <h2>Get your first  <br> Chef Job</h2>
+      <p>Your first step in the career <br> path is to get a job </p>
+     <div style="text-align: center; display: flex;">
+        <button href="#" class="button"> <span class="material-symbols-outlined">
+            edit
+            </span> Start Writing</button>
+        <img src="/icon-removebg-preview (1).png" alt="" width="70px" height="70px" style="margin-left: 1rem; margin-top: 0.5rem;">
+     </div>
+    </div>
+    <div class="card-2">
+      <!-- <img src="/image/man.jpg" width="100%"  alt="Chefs cooking" style="object-fit: cover;"> -->
+    </div>
+    <div class="card-3">
+        <img src="/pizza-removebg-preview.png" alt="">
+      <h2>Cheese and <br> Spice in every <br> slice</h2>
+      <p>why border when you can easily <br>mix bitch at home.</p>
+      <a href="#" class="button"><span class="material-symbols-outlined">
+        menu_book
+        </span> READ RECIEPE</a>
+    </div>
+  </header>
+
+  <!-- Snacks Section -->
+  <section>
+    <h2 class="section-title">
+    </h2>
+    <div class="menu-section">
+      <div class="menu-item">
+        <h3>Basket of wedges ________ 35</h3>
+        <img src="/cheep-removebg-preview.png" width="150px" alt="" style="float: inline-start;">
+        <h3>Crispy potato wedges  with extra crunch.</h3>
+        <p>potatoes butter,olive oil, Ground  papcika,lemon zest,salt and pepper  for seasoning.</p>
+        <h5>Read More + ______ 36 💬</h5>
+      </div>
+      <div class="menu-item">
+        <h3>Chicken burger ________ 18</h3>
+        <img src="cheep3-removebg-preview.png" width="150px" alt="" style="float: inline-start;"> 
+        <p>Chicken mince, panko crumbs,chicken stocks powder and eggs for coating the rissoles.</p>
+        <h3>Homemade chicken Burger with corn.</h3>
+        <h5>Read More + ______23 💬</h5>
+      </div>
+      <div class="menu-item">
+        <h3>Sugar Free _________ 7</h3>
+        <img src="drink-removebg-preview.png" width="170px" alt="" style="float: inline-start;"> 
+        <p>Chicken mince, panko crumbs,chicken stocks powder and eggs for coating the rissoles.</p>
+        <h3>Suger free will Satisfy You.</h3>
+        <h5>Read More + ______17 💬</h5>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Burger Highlight -->
+  <section>
+    <div class="grid">
+      <div class="card">
+        <h3>Chicken burger ________ 18</h3>
+        <img src="/burger-removebg-preview.png" id="burger" alt="">
+        <h4>Crispy potato wedges with <br> extra crunch.</h4>
+        <span class="material-symbols-outlined" style="display: flex; float: inline-end; background-color: #fff;">
+            north_east
+            </span>
+      </div>
+      <div class="card">
+        <h2>Snacks crafted for taste, and cravings</h2>
+        <p>Chicken mince, panko crumbs, chicken stocks powder and eggs <br> for coating the rissoles.</p>
+        <img src="/chiss-removebg-preview.png" id="Arnoic" alt="">
+        <div style="display: flex; justify-content: center; align-items: center; gap: 10px;margin-bottom: 30px;">
+            <button href="#" class="button" style="background-color: green;color: #fff;">Taste the magic</button>
+        <span class="material-symbols-outlined" style="background-color: orangered; color: #fff;">
+            lunch_dining
+            </span>
+        </div>
+        <h2>Arnoic master <br> ___________chef</h2>
+        <p>Our master chef passonately <br>  crafts fresh,flavouful,unforgrtable <br> dishes to delight every palate</p>
+      </div>
+    </div>
+  </section>
+  <!-- Special Burger Highlight -->
+  <section>
+    <div class="grid">
+      <div class="card">
+        <p style="font-size: 3rem;">Dive into the <br> <strong>delicious</strong> corn <br> chicken <strong>burger</strong></p>
+       <div style="display: flex; justify-content: center; align-items: center; gap: 10px;margin-bottom: 30px;">
+            <button href="#" class="button" style="background-color: rgb(36, 37, 36);color: #fff;">learn the magic</button>
+            <span class="material-symbols-outlined" style="background-color: orangered; color: #fff;">
+                local_pizza
+                </span>
+                <img src="sf-removebg-preview (1).png" id="sf" alt="">
+        </div>
+        <img src="" alt="">
+        <h4>Basil pasta with sun dried <br> tomato touch</h4>
+        <p>enjoy a Homemade snacked packed with <br> juicy flavours for a delicious bite.</p>
+      </div>
+    <div class="card">
+        <img src="/four-removebg-preview (1).png" alt="">
+    </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Favorites and Testimonials -->
+  <section>
+    <div class="grid">
+      <div class="card">
+      <div class="card">
+        <h3>________food flavours</h3> <br>
+        <img src="lady-removebg-preview (1).png" alt="">
+        <p style="color: gold;">★★★★★</p>
+      </div>
+    </div>
+    <div class="card">
+        <img src="set-removebg-preview (1).png" id="set" alt="">set
+        <h3>Crispy potato <br> crunches wedges.</h3>
+        <p>potatoes,butter,olive oil <br> Ground paprika</p>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 10px;;">
+            <button href="#" class="button" style="background-color: green;color: #fff;">Book Resturant</button>
+            <img src="/call-removebg-preview.png" alt="" style="width: 100px;">
+            </span>
+        </div>
+      </div>
+      <div class="card">
+        <img src="teat-removebg-preview.png" alt="">
+      </div>
+  </section>
+
+  <!-- Promotional Banner -->
+  <!-- Promotional Banner -->
+  <section style="text-align:center;">
+    <p style="color: red;font-style: italic;">taste a bite</p>
+    <h2 class="section-title">Satisfy your craving, it’s <br> fast food waving</h2>
+    <div class="" style="margin: auto; max-width: 1100px;">
+      <img src="logooo-removebg-preview.png" alt="" style="float: inline-end;">
+      <img src="set-removebg-preview (1).png" alt="" style="float: inline-start;">
+      <!-- <img src="footerimg-removebg-preview.png" id="Eating" alt="Eating Burger"> -->
+  <!-- </section>
+    </div>
+    <img src="footerimg-removebg-preview.png" id="Eating" alt="Eating Burger">
+   <footer>
+    <div class="tech">
+      <div class="avatars" style="justify-content: center; margin-top: 1rem;">
+        <img src="burger-removebg-preview.png" style="margin-left:-20px;background-color: burlywood;">
+        <img src="cheep-removebg-preview.png"  style="margin-left: -20px; background-color: burlywood;">
+        <img src="cheep3-removebg-preview.png"  style="margin-left: -20px; background-color: burlywood;">
+      </div>
+  <p>Better Teast,Less Hassele</p>
+  <h1 style="font-size: 3rem;"> Fuel Your stomach <br> In every bite</h1>
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; gap: 10px;;">
+      <button href="#" class="button" style="background-color: rgb(237, 240, 237);color: #0f0f0f;">subcribe us</button>
+      <img src="/call-removebg-preview.png" alt="" style="width: 100px;">
+      </span>
+  </div>
+     </footer>
+  </section> -->
+  <section class="seventh-section">
+    <div>
+      <footer>
+          <div class="avatars" style="justify-content: center; margin-top: 1rem;">
+            <img src="/cheep-removebg-preview.png" style="margin-left:-20px;background-color: yellow;">
+            <img src="/burger-removebg-preview.png"  style="margin-left: -20px;background-color: white;">
+            <img src="/cheep3-removebg-preview.png"  style="margin-left: -20px;background-color: yellow;">
+            <p>Better taste, less haslle</p>
+            <h1>full your stomach <br> in every bite</h1>
+            <button style="border-radius: 20px;background-color: rgba(245, 253, 245, 0.767);color: rgb(26, 27, 29);">Book REsturant</button>
+            <img src="icon-removebg-preview (1).png" width="100px" alt="">
+          </div>
+          </div>
+        </div>
+      <div class="footer" style="display: flex; justify-content: space-between;padding-right: 20px; align-items: center; border-top: 1px white solid">
+
+     </div>
+        </div>
+      </footer>
+
+
+</body>
+</html>
